@@ -1,99 +1,165 @@
 {
-  "name": "regex-to-mermaid",
-  "version": "2.0.1",
-  "description": "A TypeScript library and CLI tool to visualize regular expressions as Mermaid flowchart diagrams",
-  "keywords": [
-    "regex",
-    "regexp",
-    "regular-expression",
-    "mermaid",
-    "flowchart",
-    "diagram",
-    "markdown",
-    "graph",
-    "pcre",
-    "pcre2",
-    "re2",
-    "posix",
-    "visualization",
-    "visualize",
-    "cli",
-    "tool",
-    "parser",
-    "ast"
-  ],
+  "name": "regex-to-mermaid-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Bun + Turborepo monorepo for regex-to-mermaid: the library + CLI (published to npm) and the online visualizer (GitHub Pages).",
   "homepage": "https://github.com/tayles/regex-to-mermaid",
   "bugs": {
     "url": "https://github.com/tayles/regex-to-mermaid/issues"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/tayles/regex-to-mermaid.git"
-  },
   "license": "MIT",
   "author": "tayles",
-  "type": "module",
-  "exports": {
-    ".": {
-      "import": {
-        "types": "./dist/index.d.ts",
-        "default": "./dist/index.js"
-      }
+  "repository": "github:tayles/regex-to-mermaid",
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "packages/*",
+      "tooling/*",
+      "scripts"
+    ],
+    "catalog": {
+      "@axe-core/playwright": "^4.14.0",
+      "@babel/core": "^8.1.2",
+      "@base-ui/react": "^1.9.0",
+      "@eslint-community/regexpp": "^4.12.3",
+      "@fontsource-variable/inter": "^5.3.0",
+      "@ladle/react": "^5.1.1",
+      "@lhci/cli": "^0.16.1",
+      "@monaco-editor/react": "^4.7.0",
+      "@playwright/test": "^1.65.1",
+      "@posthog/react": "^1.11.3",
+      "@rolldown/plugin-babel": "^0.3.1",
+      "@tailwindcss/vite": "^4.3.5",
+      "@tanstack/react-router": "^1.170.46",
+      "@tanstack/react-router-devtools": "^1.167.3",
+      "@tanstack/router-plugin": "^1.169.0",
+      "@testing-library/dom": "^10.4.2",
+      "@testing-library/jest-dom": "^7.0.1",
+      "@testing-library/react": "^16.3.3",
+      "@testing-library/user-event": "^14.6.12",
+      "@types/babel__core": "^7.20.5",
+      "@types/bun": "^1.4.4",
+      "@types/pako": "^3.0.0",
+      "@types/react": "^19.3.0",
+      "@types/react-dom": "^19.3.0",
+      "@vitejs/plugin-react": "^6.3.0",
+      "@vitest/coverage-v8": "^5.1.0",
+      "babel-plugin-react-compiler": "^1.0.0",
+      "bunup": "^0.16.32",
+      "class-variance-authority": "^0.7.1",
+      "cn": "^0.5.2",
+      "commander": "^14.0.3",
+      "jsdom": "^31.0.1",
+      "js-base64": "^3.9.6",
+      "lucide-react": "^1.73.0",
+      "mermaid": "^12.3.0",
+      "monaco-editor": "^0.57.0",
+      "motion": "^14.14.0",
+      "oxfmt": "^0.78.0",
+      "oxlint": "^1.93.0",
+      "oxlint-tsgolint": "^7.0.2007",
+      "pako": "^3.0.3",
+      "posthog-js": "^1.450.0",
+      "react": "^19.3.1",
+      "react-dom": "^19.3.1",
+      "react-resizable-panels": "^4.24.0",
+      "shadcn": "^4.23.0",
+      "sharp": "^0.35.5",
+      "tailwindcss": "^4.3.5",
+      "tw-animate-css": "^1.4.0",
+      "typescript": "^7.0.2",
+      "vite": "^8.3.8",
+      "vite-bundle-analyzer": "^1.3.9",
+      "vite-plugin-pwa": "^2.0.0",
+      "vitest": "^5.1.0",
+      "workbox-window": "^7.4.1",
+      "zustand": "^5.1.0"
     },
-    "./package.json": "./package.json"
-  },
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "bin": {
-    "regex-to-mermaid": "./dist/cli.js"
-  },
-  "files": [
-    "dist"
-  ],
-  "scripts": {
-    "build": "bunup",
-    "dev": "bun run src/cli.ts",
-    "generate-all": "bun run generate-examples && bun run generate-themes && bun run generate-test-cases",
-    "postgenerate-all": "bun run lint:fix && bun run optimize-images",
-    "generate-examples": "bun scripts/generate-examples.ts",
-    "generate-themes": "bun scripts/generate-themes.ts",
-    "generate-test-cases": "bun scripts/generate-test-cases.ts",
-    "lint": "biome check .",
-    "lint:fix": "biome check --write .",
-    "optimize-images": "bunx @343dev/optimizt diagrams/",
-    "prepare": "bun simple-git-hooks",
-    "preview-changelog": "bunx changelogithub --dry",
-    "release": "bumpp --commit --push --tag",
-    "prerelease": "bun run build",
-    "test": "bun test",
-    "test:coverage": "bun test --coverage",
-    "test:watch": "bun test --watch",
-    "type-check": "tsc --noEmit"
-  },
-  "simple-git-hooks": {
-    "pre-commit": "bun run lint && bun run type-check"
-  },
-  "dependencies": {
-    "@eslint-community/regexpp": "^4.12.2",
-    "commander": "^14.0.1"
-  },
-  "devDependencies": {
-    "@biomejs/biome": "^2.2.6",
-    "@types/bun": "latest",
-    "bumpp": "^10.3.1",
-    "bunup": "^0.15.4",
-    "simple-git-hooks": "^2.13.1",
-    "typescript": "^5.9.3"
-  },
-  "peerDependencies": {
-    "typescript": "^5"
-  },
-  "peerDependenciesMeta": {
-    "typescript": {
-      "optional": true
+    "catalogs": {
+      "ladle": {
+        "vite": "^6.4.6"
+      }
     }
   },
-  "engines": {
-    "bun": ">=1.0.0"
+  "type": "module",
+  "scripts": {
+    "analyze:cli": "turbo run analyze --filter=regex-to-mermaid",
+    "analyze:web": "turbo run analyze --filter=@regex-to-mermaid/web",
+    "assets:generate": "turbo run generate",
+    "boundaries": "turbo boundaries",
+    "build": "turbo run build",
+    "build:cli": "turbo run build --filter=regex-to-mermaid",
+    "build:web": "turbo run build --filter=@regex-to-mermaid/web",
+    "check": "turbo run check check:root && bun run deps:lint && bun run boundaries",
+    "check:ci": "LINT_FORMAT=github turbo run check check:root && bun run deps:lint && bun run boundaries",
+    "check:root": "bun run fmt:check:root && bun run lint:check:root && bun run typecheck:root",
+    "clean": "turbo run clean && rm -rf node_modules/.cache .turbo coverage .vitest",
+    "deps:fix": "syncpack fix",
+    "deps:lint": "syncpack lint",
+    "deps:update": "bun update --recursive --interactive",
+    "dev": "turbo run dev",
+    "dev:cli": "turbo run dev --filter=regex-to-mermaid",
+    "dev:design": "turbo run dev --filter=@regex-to-mermaid/design",
+    "dev:web": "turbo run dev --filter=@regex-to-mermaid/web",
+    "docs:generate": "turbo run docs:generate --filter=@regex-to-mermaid/core",
+    "e2e": "turbo run e2e",
+    "e2e:cli": "turbo run e2e --filter=regex-to-mermaid",
+    "e2e:ui": "turbo run e2e:ui",
+    "e2e:web": "turbo run e2e --filter=@regex-to-mermaid/web",
+    "fix": "turbo run fix fix:root && bun run deps:fix",
+    "fix:root": "bun run fmt:root && bun run lint:root",
+    "fmt": "turbo run fmt fmt:root",
+    "fmt:check": "turbo run fmt:check fmt:check:root",
+    "fmt:check:root": "oxfmt --check --no-error-on-unmatched-pattern *.json *.md *.ts *.toml .oxlintrc.json .oxfmtrc.json .syncpackrc.json lefthook.yml .github .vscode .claude docs",
+    "fmt:root": "oxfmt --no-error-on-unmatched-pattern *.json *.md *.ts *.toml .oxlintrc.json .oxfmtrc.json .syncpackrc.json lefthook.yml .github .vscode .claude docs",
+    "kill": "bunx kill-port 3000 3004",
+    "lint": "turbo run lint lint:root",
+    "lint:check": "turbo run lint:check lint:check:root",
+    "lint:check:root": "oxlint --deny-warnings ${LINT_FORMAT:+--format=$LINT_FORMAT} commitlint.config.ts vitest.config.ts",
+    "lint:root": "oxlint --fix --deny-warnings commitlint.config.ts vitest.config.ts && bun run typecheck:root",
+    "loc": "scc --no-cocomo --exclude-dir node_modules,dist,.turbo,coverage,screenshots,diagrams",
+    "prepare": "[ -n \"$CI\" ] || lefthook install",
+    "prod:cli": "turbo run preview --filter=regex-to-mermaid",
+    "prod:web": "turbo run preview --filter=@regex-to-mermaid/web",
+    "screenshots": "bun run scripts/src/screenshots.ts",
+    "screenshots:update": "bun run scripts/src/screenshots.ts --update",
+    "shadcn": "cd packages/base-ui && bunx --bun shadcn@latest add",
+    "test": "turbo run test",
+    "test:ci": "turbo run test:ci",
+    "test:cli": "turbo run test --filter=regex-to-mermaid...",
+    "test:core": "turbo run test --filter=@regex-to-mermaid/core",
+    "test:coverage": "turbo run test:coverage && bun run scripts/src/merge-coverage.ts --open",
+    "test:web": "turbo run test --filter=@regex-to-mermaid/web...",
+    "typecheck": "turbo run typecheck typecheck:root",
+    "typecheck:root": "tsc --noEmit -p tsconfig.json",
+    "visualise-hierarchy": "turbo devtools"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@commitlint/types": "^21.2.3",
+    "@regex-to-mermaid/tsconfig": "workspace:*",
+    "@regex-to-mermaid/vite-config": "workspace:*",
+    "@types/bun": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "lefthook": "^2.2.2",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
+    "syncpack": "^15.3.3",
+    "turbo": "^2.11.11",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "bun",
+      "version": "1.4.4",
+      "onFail": "error"
+    }
+  },
+  "packageManager": "bun@1.4.4",
+  "patchedDependencies": {
+    "@ladle/react@5.1.1": "patches/@ladle%2Freact@5.1.1.patch"
   }
 }

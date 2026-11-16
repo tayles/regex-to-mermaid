@@ -1,0 +1,9 @@
+/*
+ * Ladle runs Vite from its own package root, so Tailwind's automatic source
+ * detection never sees this app. Import the shared theme (which registers the
+ * workspace packages) and add this app's own files as sources.
+ */
+@import '@regex-to-mermaid/base-ui/styles/globals.css';
+
+@source '../src';
+@source './';

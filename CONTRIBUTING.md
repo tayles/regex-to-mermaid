@@ -14,18 +14,20 @@ Thank you for your interest in contributing to our project! This guide will help
 2. Clone your fork: `git clone https://github.com/tayles/regex-to-mermaid.git`
 3. Navigate to the project directory: `cd regex-to-mermaid`
 4. Install dependencies: `bun install`
-5. Start development: `bun run dev 'foo|bar'`
+5. Start the visualizer: `bun dev:web` (or rebuild the CLI on change: `bun dev:cli`)
 
 ## Development Workflow
 
 1. Create a new branch: `git checkout -b feature/your-feature-name`
 2. Make your changes
-3. Check and fix code style and formatting issues: `bun run lint:fix`
+3. Fix formatting and lint issues: `bun fix`, then make sure `bun check` is clean
 4. Run tests: `bun run test`
-5. Build the project: `bun run build`
+5. Build everything: `bun run build`
 6. Commit your changes using the conventions below
 7. Push your branch to your fork
 8. Open a pull request
+
+See [AGENTS.md](AGENTS.md) for the repository layout and conventions.
 
 ## Commit Message Conventions
 

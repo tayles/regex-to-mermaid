@@ -1,0 +1,29 @@
+{
+  "name": "@regex-to-mermaid/scripts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Repo maintenance scripts (each with Vitest unit tests). Run with `bun run scripts/src/<name>.ts`.",
+  "type": "module",
+  "scripts": {
+    "check": "bun run fmt:check && bun run lint:check && bun run typecheck",
+    "clean": "rm -rf .vitest coverage",
+    "fix": "bun run fmt && bun run lint",
+    "fmt": "oxfmt .",
+    "fmt:check": "oxfmt --check .",
+    "lint": "oxlint --fix --deny-warnings . && bun run typecheck",
+    "lint:check": "oxlint --deny-warnings ${LINT_FORMAT:+--format=$LINT_FORMAT} .",
+    "test": "vitest run",
+    "test:ci": "vitest run --coverage --coverage.reporter=lcov --coverage.reporter=text-summary",
+    "test:coverage": "vitest run --coverage --reporter=default --reporter=blob",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@regex-to-mermaid/tsconfig": "workspace:*",
+    "@regex-to-mermaid/vite-config": "workspace:*",
+    "@types/bun": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

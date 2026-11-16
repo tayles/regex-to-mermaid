@@ -1,0 +1,20 @@
+name: Playwright container setup
+description: Installs Bun inside the official Playwright image (used by e2e + screenshot jobs) and runs the shared setup.
+
+runs:
+  using: composite
+  steps:
+    - name: Trust the checkout (container root vs runner uid)
+      shell: bash
+      run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+    - name: Install zip + freeze (CLI screenshots)
+      shell: bash
+      run: |
+        # The Playwright image runs as root: no sudo available.
+        apt-get update -qq && apt-get install -y -qq zip unzip
+        FREEZE_VERSION=0.2.2
+        curl -fsSL "https://github.com/charmbracelet/freeze/releases/download/v${FREEZE_VERSION}/freeze_${FREEZE_VERSION}_Linux_x86_64.tar.gz" \
+          | tar -xz -C /usr/local/bin --strip-components=1 --wildcards '*/freeze'
+        freeze --version
+    - name: Set up Bun, dependencies and Turborepo cache
+      uses: ./.github/actions/setup

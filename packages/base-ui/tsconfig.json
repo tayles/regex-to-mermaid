@@ -1,0 +1,9 @@
+{
+  "extends": "@regex-to-mermaid/tsconfig/react-library.json",
+  "compilerOptions": {
+    "paths": {
+      "@regex-to-mermaid/base-ui/*": ["./src/*"]
+    }
+  },
+  "include": ["src", "vitest.config.ts"]
+}

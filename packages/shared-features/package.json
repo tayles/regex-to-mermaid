@@ -1,0 +1,58 @@
+{
+  "name": "@regex-to-mermaid/shared-features",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Reusable features (components, stores, hooks, utils) shared across apps. One folder per feature.",
+  "type": "module",
+  "exports": {
+    "./theme": "./src/theme/index.ts",
+    "./theme/inline-script": "./src/theme/inline-theme-script.ts",
+    "./theme/store": "./src/theme/theme-store.ts",
+    "./analytics": "./src/analytics/index.ts",
+    "./analytics/config": "./src/analytics/config.ts",
+    "./motion": "./src/motion/index.ts"
+  },
+  "scripts": {
+    "check": "bun run fmt:check && bun run lint:check && bun run typecheck",
+    "clean": "rm -rf .vitest coverage *.tsbuildinfo",
+    "fix": "bun run fmt && bun run lint",
+    "fmt": "oxfmt .",
+    "fmt:check": "oxfmt --check .",
+    "lint": "oxlint --fix --deny-warnings . && bun run typecheck",
+    "lint:check": "oxlint --deny-warnings ${LINT_FORMAT:+--format=$LINT_FORMAT} .",
+    "test": "vitest run",
+    "test:ci": "vitest run --coverage --coverage.reporter=lcov --coverage.reporter=text-summary",
+    "test:coverage": "vitest run --coverage --reporter=default --reporter=blob",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@posthog/react": "catalog:",
+    "@regex-to-mermaid/base-ui": "workspace:*",
+    "lucide-react": "catalog:",
+    "motion": "catalog:",
+    "posthog-js": "catalog:",
+    "zustand": "catalog:"
+  },
+  "devDependencies": {
+    "@ladle/react": "catalog:",
+    "@regex-to-mermaid/tsconfig": "workspace:*",
+    "@regex-to-mermaid/vite-config": "workspace:*",
+    "@testing-library/jest-dom": "catalog:",
+    "@testing-library/react": "catalog:",
+    "@testing-library/user-event": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "jsdom": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  }
+}

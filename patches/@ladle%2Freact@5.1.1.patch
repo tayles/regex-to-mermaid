@@ -1,0 +1,14 @@
+diff --git a/typings-for-build/app/exports.d.ts b/typings-for-build/app/exports.d.ts
+index bff2ae6397d0cf04e85c90733efeddcf23677674..17cde88293a868a0c2233aa69e4c10ffd1c482cf 100644
+--- a/typings-for-build/app/exports.d.ts
++++ b/typings-for-build/app/exports.d.ts
+@@ -4,9 +4,6 @@ import { StoryDecorator, ActionType, GlobalState, ThemeState, ModeState, GlobalA
+ import * as msw from "msw";
+ export { msw };
+ export type { UserConfig } from "../shared/types";
+-export * as ui from "./src/ui";
+-export * as dialog from "./src/dialog";
+-export * as icons from "./src/icons";
+ export { useMDXComponents } from "@mdx-js/react";
+ export declare const Story: (props: any) => any;
+ export declare const Meta: (props: any) => any;

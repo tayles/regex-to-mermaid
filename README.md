@@ -169,11 +169,21 @@ Regular expressions are powerful but often hard to read and understand, especial
 
 ---
 
+## Online Visualizer
+
+Try it in the browser at **[tayles.github.io/regex-to-mermaid](https://tayles.github.io/regex-to-mermaid/)**: edit a pattern, switch flavor, direction and theme, export SVG/PNG, open the diagram in Mermaid Live, or copy a shareable link.
+
 ## Local Development
 
-This project uses [Bun](https://bun.sh).
+This repository is a [Bun](https://bun.sh) + [Turborepo](https://turborepo.com) monorepo:
 
-### Setup
+| Path                      | What                                                                     |
+| ------------------------- | ------------------------------------------------------------------------ |
+| `packages/core`           | The library (parser, renderer, themes)                                   |
+| `apps/cli`                | The published `regex-to-mermaid` npm package: CLI + library entry point  |
+| `apps/web`                | The online visualizer (Vite + TanStack Router), deployed to GitHub Pages |
+| `apps/design`             | Ladle playground for the web UI components                               |
+| `packages/*`, `tooling/*` | Shared UI components, features, assets and build/test presets            |
 
 ```bash
 # Clone the repository
@@ -183,15 +193,25 @@ cd regex-to-mermaid
 # Install dependencies
 bun install
 
+# Run the visualizer at http://localhost:3000/regex-to-mermaid/
+bun dev:web
+
+# Build and run the CLI from source
+bun run build:cli
+node apps/cli/dist/cli.js 'foo|bar'
+
 # Run tests
-bun test
+bun run test
 
-# Check types
-bun run type-check
+# Format, lint, typecheck (fix / check)
+bun fix
+bun check
 
-# Format/lint code
-bun run lint
+# Regenerate EXAMPLES.md, THEMES.md and TEST-CASES.md
+bun docs:generate
 ```
+
+See [AGENTS.md](AGENTS.md) and [docs/](docs/getting-started.md) for the full workflow.
 
 ## Tech Stack
 
@@ -200,7 +220,7 @@ bun run lint
 | [![TypeScript](https://img.shields.io/badge/typescript-007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)                                    | Typesafe JavaScript         |
 | [![Bun](https://img.shields.io/badge/bun-000000.svg?style=for-the-badge&logo=bun&logoColor=white)](https://bun.sh)                                                                         | Fast JavaScript runtime     |
 | [![Mermaid](https://img.shields.io/badge/mermaid-FF3670.svg?style=for-the-badge&logo=mermaid&logoColor=white)](https://mermaid.js.org)                                                     | Diagram generation          |
-| [![Biome](https://img.shields.io/badge/Biome-25272f?style=for-the-badge&logo=biome)](https://biomejs.dev)                                                                                  | Code formatting & linting   |
+| [![oxc](https://img.shields.io/badge/oxc-oxlint%20%2B%20oxfmt-1c1c1c.svg?style=for-the-badge)](https://oxc.rs)                                                                             | Code formatting & linting   |
 | [![@eslint-community/regexpp](https://img.shields.io/badge/eslint--community-regexpp-4b32c3.svg?style=for-the-badge&logo=eslint)](https://www.npmjs.com/package/@eslint-community/regexpp) | Modern regex parsing to AST |
 
 ## xkcd References

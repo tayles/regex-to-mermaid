@@ -1,0 +1,139 @@
+name: PR
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+env:
+  CI: 'true'
+  FORCE_COLOR: '1'
+  # No telemetry from tooling in CI (Turborepo and anything honouring DO_NOT_TRACK).
+  TURBO_TELEMETRY_DISABLED: '1'
+  DO_NOT_TRACK: '1'
+
+jobs:
+  pr-title:
+    name: PR title
+    runs-on: ubuntu-latest
+    steps:
+      - name: 'Enforce Conventional Commit title: <type>(<scope>): <summary>'
+        uses: amannn/action-semantic-pull-request@2252a14e810aa9b85c2d560bd7070c802206ecf6 # v6.1.2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          requireScope: true
+
+  check:
+    name: Format, lint, types, deps, boundaries
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Set up Bun, dependencies and Turborepo cache
+        uses: ./.github/actions/setup
+      - name: Format, lint, typecheck, syncpack and boundaries
+        run: bun run check:ci
+
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Set up Bun, dependencies and Turborepo cache
+        uses: ./.github/actions/setup
+      - name: Run unit tests with coverage (affected packages)
+        run: bunx turbo run test:ci --affected
+      - name: Upload coverage (lcov)
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: '**/coverage/lcov.info'
+          if-no-files-found: ignore
+
+  build:
+    name: Build affected apps
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Set up Bun, dependencies and Turborepo cache
+        uses: ./.github/actions/setup
+      - name: Build affected apps
+        run: bunx turbo run build --affected
+      - name: Upload builds
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: |
+            apps/*/dist
+          if-no-files-found: ignore
+
+  e2e:
+    name: E2E + screenshot baselines
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host --init
+    env:
+      # GitHub sets HOME=/github/home in container jobs, which breaks tools that validate
+      # cache-directory ownership (SWC native bindings) and hides the image's browsers.
+      HOME: /root
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Set up Playwright container, Bun and freeze
+        uses: ./.github/actions/playwright
+      - name: End-to-end tests (affected apps)
+        run: bunx turbo run e2e --affected
+      - name: Screenshot baselines (affected apps)
+        run: bun run scripts/src/screenshots.ts --no-docker --affected
+      - name: Upload Playwright reports and screenshot diffs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright
+          path: |
+            apps/*/playwright-report
+            apps/*/test-results
+            apps/*/screenshots/**/*-diff.png
+            apps/*/screenshots/**/*-actual.png
+            apps/cli/screenshots/*.actual.png
+          if-no-files-found: ignore
+
+  lighthouse:
+    name: Lighthouse
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Set up Bun, dependencies and Turborepo cache
+        uses: ./.github/actions/setup
+      - name: Lighthouse CI (web, when affected)
+        run: bunx turbo run lighthouse --affected --filter=@regex-to-mermaid/web
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: lighthouse
+          path: apps/*/.lighthouseci
+          if-no-files-found: ignore

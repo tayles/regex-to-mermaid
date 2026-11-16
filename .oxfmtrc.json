@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "trailingComma": "all",
+  "sortImports": true,
+  "sortPackageJson": true,
+  "sortTailwindcss": {
+    "stylesheet": "./packages/base-ui/src/styles/globals.css",
+    "functions": ["cn", "cva", "clsx", "twMerge"]
+  },
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/.turbo/**",
+    "**/coverage/**",
+    "**/release/**",
+    "**/generated/**",
+    "**/playwright-report/**",
+    "**/test-results/**",
+    "**/routeTree.gen.ts",
+    "bun.lock",
+    "**/dist-e2e/**",
+    "**/dev-dist/**",
+    "**/.lighthouseci/**",
+    "**/screenshots/**",
+    "diagrams/**",
+    "EXAMPLES.md",
+    "THEMES.md",
+    "TEST-CASES.md"
+  ]
+}

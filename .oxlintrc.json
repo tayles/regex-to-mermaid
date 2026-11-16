@@ -1,0 +1,138 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "jsx-a11y", "import", "promise", "unicorn", "vitest", "oxc"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
+  },
+  "options": {
+    "typeAware": true
+  },
+  "env": {
+    "builtin": true,
+    "es2024": true,
+    "browser": true,
+    "shared-node-browser": true
+  },
+  "settings": {
+    "react": {
+      "linkComponents": [
+        {
+          "name": "Link",
+          "linkAttribute": "to"
+        }
+      ]
+    }
+  },
+  "rules": {
+    "eslint/no-console": [
+      "error",
+      {
+        "allow": ["warn", "error", "info"]
+      }
+    ],
+    "typescript/consistent-type-imports": [
+      "error",
+      {
+        "fixStyle": "inline-type-imports"
+      }
+    ],
+    "typescript/no-explicit-any": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/no-unnecessary-condition": "error",
+    "import/no-cycle": "error",
+    "import/no-self-import": "error",
+    "react/jsx-no-useless-fragment": "error",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "unicorn/filename-case": "off",
+    "unicorn/no-null": "off",
+    "unicorn/prefer-top-level-await": "off",
+    "unicorn/no-array-reduce": "off",
+    "jsx-a11y/no-autofocus": "off",
+    "typescript/no-unsafe-type-assertion": "off",
+    "typescript/no-unnecessary-type-parameters": "off",
+    "eslint/no-await-in-loop": "off",
+    "oxc/no-map-spread": "off",
+    "import/no-unassigned-import": "off",
+    "typescript/consistent-return": "off",
+    "react/react-in-jsx-scope": "off",
+    "eslint/no-underscore-dangle": "off"
+  },
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/.turbo/**",
+    "**/coverage/**",
+    "**/release/**",
+    "**/generated/**",
+    "**/playwright-report/**",
+    "**/test-results/**",
+    "**/routeTree.gen.ts",
+    "**/dist-e2e/**",
+    "**/dev-dist/**",
+    "**/.lighthouseci/**",
+    "**/screenshots/**"
+  ],
+  "overrides": [
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx", "**/e2e/**", "**/*.shot.ts", "**/test/**"],
+      "rules": {
+        "typescript/no-non-null-assertion": "off",
+        "typescript/no-unsafe-assignment": "off",
+        "eslint/no-console": "off"
+      }
+    },
+    {
+      "files": ["**/*.stories.tsx"],
+      "rules": {
+        "react/jsx-no-useless-fragment": "off",
+        "eslint/no-console": "off"
+      }
+    },
+    {
+      "files": ["**/*.config.ts", "**/*.config.mjs", "**/*.config.js", "scripts/**"],
+      "env": {
+        "node": true,
+        "bun": true
+      },
+      "rules": {
+        "eslint/no-console": "off",
+        "import/no-default-export": "off"
+      }
+    },
+    {
+      "files": ["packages/base-ui/src/components/**", "packages/base-ui/src/hooks/**"],
+      "rules": {
+        "jsx-a11y/prefer-tag-over-role": "off",
+        "jsx-a11y/no-noninteractive-element-interactions": "off",
+        "jsx-a11y/label-has-associated-control": "off",
+        "jsx-a11y/click-events-have-key-events": "off",
+        "react/no-object-type-as-default-prop": "off",
+        "react/no-array-index-key": "off",
+        "react/jsx-no-constructed-context-values": "off",
+        "typescript/no-unnecessary-condition": "off",
+        "eslint/no-shadow": "off",
+        "react/set-state-in-effect": "off"
+      }
+    },
+    {
+      "files": ["packages/core/scripts/**", "apps/cli/scripts/**"],
+      "env": {
+        "node": true,
+        "bun": true
+      },
+      "rules": {
+        "eslint/no-console": "off"
+      }
+    },
+    {
+      "files": ["packages/core/src/parser.ts"],
+      "rules": {
+        "typescript/no-unnecessary-condition": "off"
+      }
+    }
+  ]
+}

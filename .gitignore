@@ -1,34 +1,42 @@
-# dependencies (bun install)
-node_modules
+# dependencies
+node_modules/
+.bun/
 
-# output
-out
-dist
-*.tgz
+# build output
+dist/
+dist-e2e/
+dev-dist/
+.turbo/
+.ladle/build/
+release/
+out/
 
-# code coverage
-coverage
-*.lcov
+# tests
+coverage/
+.vitest/
+playwright-report/
+test-results/
+blob-report/
+.lighthouseci/
+**/e2e/**/*-snapshots/*-diff.png
+**/e2e/**/*-snapshots/*-actual.png
 
-# logs
-logs
-_.log
-report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
-
-# dotenv environment variable files
+# env
 .env
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local
+.env.*
+!.env.example
 
-# caches
-.eslintcache
-.cache
+# tooling
 *.tsbuildinfo
-
-# IntelliJ based IDEs
-.idea
-
-# Finder (MacOS) folder config
+.oxlint-cache/
+.cache/
 .DS_Store
+*.log
+.idea/
+*.local
+
+# npm pack output; apps/cli copies the root README/LICENSE in at pack time
+*.tgz
+release-assets/
+apps/cli/README.md
+apps/cli/LICENSE

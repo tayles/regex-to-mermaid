@@ -1,0 +1,38 @@
+{
+  "name": "@regex-to-mermaid/design",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Ladle playground for the design system and feature components. Local only, never deployed.",
+  "type": "module",
+  "scripts": {
+    "build": "ladle build --outDir dist",
+    "check": "bun run fmt:check && bun run lint:check && bun run typecheck",
+    "clean": "rm -rf dist coverage *.tsbuildinfo",
+    "dev": "ladle serve --port 3004",
+    "fix": "bun run fmt && bun run lint",
+    "fmt": "oxfmt .",
+    "fmt:check": "oxfmt --check .",
+    "lint": "oxlint --fix --deny-warnings . && bun run typecheck",
+    "lint:check": "oxlint --deny-warnings ${LINT_FORMAT:+--format=$LINT_FORMAT} .",
+    "preview": "ladle preview --port 3004 --outDir dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@regex-to-mermaid/base-ui": "workspace:*",
+    "lucide-react": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@ladle/react": "catalog:",
+    "@regex-to-mermaid/tsconfig": "workspace:*",
+    "@regex-to-mermaid/vite-config": "workspace:*",
+    "@tailwindcss/vite": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:ladle"
+  }
+}

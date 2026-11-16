@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/syncpack/schema.json",
+  "source": [
+    "package.json",
+    "apps/*/package.json",
+    "packages/*/package.json",
+    "tooling/*/package.json",
+    "scripts/package.json"
+  ],
+  "versionGroups": [
+    {
+      "label": "Local workspace packages use the workspace protocol",
+      "dependencies": ["@regex-to-mermaid/**", "regex-to-mermaid"],
+      "dependencyTypes": ["prod", "dev", "peer"],
+      "pinVersion": "workspace:*"
+    },
+    {
+      "label": "Workspace packages take shared versions from the root Bun catalog (apps/design uses the named `ladle` catalog for Vite 6); root-only tooling is pinned in the root package.json",
+      "dependencyTypes": ["prod", "dev", "peer"],
+      "policy": "catalog",
+      "packages": ["@regex-to-mermaid/**", "regex-to-mermaid"]
+    }
+  ]
+}

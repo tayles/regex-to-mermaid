@@ -67,11 +67,9 @@ npm install regex-to-mermaid
 Then use as a library:
 
 ```typescript
-import { parseRegex, renderMermaid } from 'regex-to-mermaid';
+import { regexToMermaid } from 'regex-to-mermaid';
 
-const pattern = /^test$/;
-const ast = parseRegex(pattern);
-const diagram = renderMermaid(ast);
+const diagram = regexToMermaid(/^test$/);
 
 console.log(diagram);
 ```

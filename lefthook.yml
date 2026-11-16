@@ -1,0 +1,22 @@
+# https://lefthook.dev/configuration/
+# Agents and CI run the full `bun fix` / `bun check`; the hook only touches staged files for speed.
+pre-commit:
+  parallel: false
+  jobs:
+    - name: oxfmt
+      glob: '*.{js,jsx,ts,tsx,mjs,cjs,json,jsonc,json5,yml,yaml,md,mdx,css,html,toml}'
+      exclude:
+        - '**/routeTree.gen.ts'
+      run: bunx oxfmt {staged_files}
+      stage_fixed: true
+    - name: oxlint
+      glob: '*.{js,jsx,ts,tsx,mjs,cjs}'
+      exclude:
+        - '**/routeTree.gen.ts'
+      run: bunx oxlint --fix --deny-warnings {staged_files}
+      stage_fixed: true
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: bunx commitlint --edit {1}

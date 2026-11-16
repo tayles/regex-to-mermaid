@@ -1,3 +1,9 @@
 {
-  "recommendations": ["biomejs.biome", "MermaidChart.vscode-mermaid-chart"]
+  "recommendations": [
+    "oxc.oxc-vscode",
+    "bradlc.vscode-tailwindcss",
+    "vitest.explorer",
+    "ms-playwright.playwright",
+    "oven.bun-vscode"
+  ]
 }

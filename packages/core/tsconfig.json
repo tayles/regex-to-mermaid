@@ -1,0 +1,10 @@
+{
+  "extends": "@regex-to-mermaid/tsconfig/base.json",
+  "compilerOptions": {
+    "lib": ["es2024"],
+    // Explicit export types keep bunup's isolated-declaration .d.ts output (apps/cli) accurate.
+    "declaration": true,
+    "isolatedDeclarations": true
+  },
+  "include": ["src"]
+}

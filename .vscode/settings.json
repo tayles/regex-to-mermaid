@@ -1,9 +1,32 @@
 {
-  "editor.defaultFormatter": "biomejs.biome",
   "editor.formatOnSave": true,
-  "editor.formatOnPaste": true,
-  "typescript.preferences.quoteStyle": "single",
-  "javascript.preferences.quoteStyle": "single",
-  "files.trimFinalNewlines": false,
-  "files.insertFinalNewline": true
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.oxc": "explicit"
+  },
+  "oxc.lint.run": "onType",
+  "oxc.typeAware": true,
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+  "js/ts.preferences.importModuleSpecifier": "non-relative",
+  "js/ts.preferences.preferTypeOnlyAutoImports": true,
+  "tailwindCSS.classFunctions": ["cn", "cva", "clsx", "twMerge"],
+  "tailwindCSS.experimental.configFile": "packages/base-ui/src/styles/globals.css",
+  "files.associations": {
+    "*.css": "tailwindcss",
+    ".oxlintrc.json": "jsonc",
+    ".oxfmtrc.json": "jsonc",
+    "turbo.json": "jsonc"
+  },
+  "files.exclude": {
+    "**/.turbo": true,
+    "**/node_modules": true
+  },
+  "search.exclude": {
+    "**/dist": true,
+    "**/coverage": true,
+    "**/playwright-report": true,
+    "**/routeTree.gen.ts": true,
+    "bun.lock": true
+  }
 }

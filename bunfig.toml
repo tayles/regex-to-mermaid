@@ -1,2 +1,8 @@
+# Bun is the only runtime in this repo: `bun run <script>` executes scripts
+# with Bun itself rather than deferring to Node shebangs.
+[run]
+bun = true
+
 [install]
-linker = "hoisted"
+exact = false
+saveTextLockfile = true

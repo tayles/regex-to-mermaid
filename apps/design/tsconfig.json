@@ -1,0 +1,7 @@
+{
+  "extends": "@regex-to-mermaid/tsconfig/vite-app.json",
+  "include": ["src", ".ladle", "vite.config.ts"],
+  "compilerOptions": {
+    "types": ["vite/client"]
+  }
+}

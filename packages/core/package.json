@@ -1,0 +1,45 @@
+{
+  "name": "@regex-to-mermaid/core",
+  "version": "2.0.1",
+  "private": true,
+  "description": "The regex-to-mermaid library: parses regular expressions and renders Mermaid flowcharts. Published to npm as part of `regex-to-mermaid` (apps/cli); its version is kept in sync with that package.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./parser": "./src/parser.ts",
+    "./renderer": "./src/renderer.ts",
+    "./theme": "./src/theme.ts",
+    "./types": "./src/types.ts"
+  },
+  "scripts": {
+    "check": "bun run fmt:check && bun run lint:check && bun run typecheck",
+    "clean": "rm -rf .vitest coverage *.tsbuildinfo",
+    "docs:generate": "bun run docs:examples && bun run docs:themes && bun run docs:test-cases && bun run docs:optimize-images",
+    "docs:examples": "bun scripts/generate-examples.ts",
+    "docs:optimize-images": "cd ../.. && bunx @343dev/optimizt diagrams/",
+    "docs:print-ast": "bun scripts/print-ast.ts",
+    "docs:test-cases": "bun scripts/generate-test-cases.ts",
+    "docs:themes": "bun scripts/generate-themes.ts",
+    "fix": "bun run fmt && bun run lint",
+    "fmt": "oxfmt .",
+    "fmt:check": "oxfmt --check .",
+    "lint": "oxlint --fix --deny-warnings . && bun run typecheck",
+    "lint:check": "oxlint --deny-warnings ${LINT_FORMAT:+--format=$LINT_FORMAT} .",
+    "test": "vitest run",
+    "test:ci": "vitest run --coverage --coverage.reporter=lcov --coverage.reporter=text-summary",
+    "test:coverage": "vitest run --coverage --reporter=default --reporter=blob",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p scripts"
+  },
+  "dependencies": {
+    "@eslint-community/regexpp": "catalog:"
+  },
+  "devDependencies": {
+    "@regex-to-mermaid/tsconfig": "workspace:*",
+    "@regex-to-mermaid/vite-config": "workspace:*",
+    "@types/bun": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

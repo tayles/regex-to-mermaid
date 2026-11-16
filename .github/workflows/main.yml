@@ -1,0 +1,130 @@
+name: Main
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: main
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CI: 'true'
+  FORCE_COLOR: '1'
+  # No telemetry from tooling in CI (Turborepo and anything honouring DO_NOT_TRACK).
+  TURBO_TELEMETRY_DISABLED: '1'
+  DO_NOT_TRACK: '1'
+  # GitHub Pages project site; set the SITE / BASE_PATH repository variables for a custom domain.
+  SITE: ${{ vars.SITE || 'https://tayles.github.io' }}
+  BASE_PATH: ${{ vars.BASE_PATH || '/regex-to-mermaid/' }}
+
+jobs:
+  check:
+    name: Format, lint, types, deps, boundaries
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Set up Bun, dependencies and Turborepo cache
+        uses: ./.github/actions/setup
+      - name: Format, lint, typecheck, syncpack and boundaries
+        run: bun run check:ci
+
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Set up Bun, dependencies and Turborepo cache
+        uses: ./.github/actions/setup
+      - name: Run unit tests with coverage (affected packages)
+        run: bunx turbo run test:ci --affected
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: '**/coverage/lcov.info'
+          if-no-files-found: ignore
+
+  build:
+    name: Build affected apps
+    runs-on: ubuntu-latest
+    outputs:
+      web-affected: ${{ steps.affected.outputs.web }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Set up Bun, dependencies and Turborepo cache
+        uses: ./.github/actions/setup
+      - name: Which apps changed?
+        id: affected
+        run: |
+          AFFECTED=$(bunx turbo ls --affected --output=json | jq -r '.packages.items[].name' | tr '\n' ' ')
+          echo "affected: $AFFECTED"
+          case " $AFFECTED " in *" @regex-to-mermaid/web "*) echo "web=true" >> "$GITHUB_OUTPUT";; *) echo "web=false" >> "$GITHUB_OUTPUT";; esac
+      - name: Build affected apps
+        run: bunx turbo run build --affected
+      - name: Upload GitHub Pages artifact (apps/web)
+        if: steps.affected.outputs.web == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: apps/web/dist
+
+  e2e:
+    name: E2E + screenshot baselines
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host --init
+    env:
+      # GitHub sets HOME=/github/home in container jobs, which breaks tools that validate
+      # cache-directory ownership (SWC native bindings) and hides the image's browsers.
+      HOME: /root
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Set up Playwright container, Bun and freeze
+        uses: ./.github/actions/playwright
+      - name: Run end-to-end tests (affected apps)
+        run: bunx turbo run e2e --affected
+      - name: Compare screenshot baselines (affected apps)
+        run: bun run scripts/src/screenshots.ts --no-docker --affected
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright
+          path: |
+            apps/*/playwright-report
+            apps/*/test-results
+          if-no-files-found: ignore
+
+  deploy-pages:
+    name: Deploy apps/web to GitHub Pages
+    needs: [check, test, build, e2e]
+    if: needs.build.outputs.web-affected == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

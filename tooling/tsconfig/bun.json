@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "_comment": "Scripts and the CLI: code that runs under Bun.",
+  "extends": "./base.json",
+  "compilerOptions": {
+    "lib": ["es2024"],
+    "types": ["bun"]
+  }
+}

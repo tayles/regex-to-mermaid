@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+**/dist-e2e
+**/dev-dist
+**/release
+**/coverage
+**/playwright-report
+**/test-results
+**/.turbo
+.git

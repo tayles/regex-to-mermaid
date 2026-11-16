@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-nova",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/styles/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "iconLibrary": "lucide",
+  "rtl": false,
+  "aliases": {
+    "components": "@regex-to-mermaid/base-ui/components",
+    "utils": "@regex-to-mermaid/base-ui/lib/utils",
+    "ui": "@regex-to-mermaid/base-ui/components",
+    "lib": "@regex-to-mermaid/base-ui/lib",
+    "hooks": "@regex-to-mermaid/base-ui/hooks"
+  },
+  "menuColor": "default",
+  "menuAccent": "subtle",
+  "registries": {}
+}

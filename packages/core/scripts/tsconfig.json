@@ -1,0 +1,4 @@
+{
+  "extends": "@regex-to-mermaid/tsconfig/bun.json",
+  "include": [".", "../vitest.config.ts"]
+}

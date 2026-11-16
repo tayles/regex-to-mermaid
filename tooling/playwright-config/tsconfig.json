@@ -1,0 +1,8 @@
+{
+  "extends": "@regex-to-mermaid/tsconfig/bun.json",
+  "include": ["src"],
+  "compilerOptions": {
+    "lib": ["es2024", "dom", "dom.iterable"],
+    "types": ["bun"]
+  }
+}

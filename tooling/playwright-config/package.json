@@ -1,0 +1,30 @@
+{
+  "name": "@regex-to-mermaid/playwright-config",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared Playwright config, a11y helper and screenshot project.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "check": "bun run fmt:check && bun run lint:check && bun run typecheck",
+    "fix": "bun run fmt && bun run lint",
+    "fmt": "oxfmt .",
+    "fmt:check": "oxfmt --check .",
+    "lint": "oxlint --fix --deny-warnings . && bun run typecheck",
+    "lint:check": "oxlint --deny-warnings ${LINT_FORMAT:+--format=$LINT_FORMAT} .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "catalog:",
+    "@playwright/test": "catalog:"
+  },
+  "devDependencies": {
+    "@regex-to-mermaid/tsconfig": "workspace:*",
+    "@types/bun": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "typescript": "catalog:"
+  }
+}

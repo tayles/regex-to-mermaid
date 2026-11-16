@@ -1,0 +1,97 @@
+{
+  "name": "regex-to-mermaid",
+  "version": "2.0.1",
+  "description": "A TypeScript library and CLI tool to visualize regular expressions as Mermaid flowchart diagrams",
+  "keywords": [
+    "ast",
+    "cli",
+    "diagram",
+    "flowchart",
+    "graph",
+    "markdown",
+    "mermaid",
+    "parser",
+    "pcre",
+    "pcre2",
+    "posix",
+    "re2",
+    "regex",
+    "regexp",
+    "regular-expression",
+    "tool",
+    "visualization",
+    "visualize"
+  ],
+  "homepage": "https://github.com/tayles/regex-to-mermaid",
+  "bugs": {
+    "url": "https://github.com/tayles/regex-to-mermaid/issues"
+  },
+  "license": "MIT",
+  "author": "tayles",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tayles/regex-to-mermaid.git"
+  },
+  "bin": {
+    "regex-to-mermaid": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "analyze": "bunup --report",
+    "build": "bunup",
+    "check": "bun run fmt:check && bun run lint:check && bun run typecheck",
+    "clean": "rm -rf .vitest dist coverage playwright-report test-results screenshots/*.tmp *.tsbuildinfo *.tgz README.md LICENSE",
+    "dev": "bunup --watch --onSuccess 'node dist/cli.js --help'",
+    "e2e": "bun run build && playwright test",
+    "e2e:ui": "bun run build && playwright test --ui",
+    "fix": "bun run fmt && bun run lint",
+    "fmt": "oxfmt .",
+    "fmt:check": "oxfmt --check .",
+    "lint": "oxlint --fix --deny-warnings . && bun run typecheck",
+    "lint:check": "oxlint --deny-warnings ${LINT_FORMAT:+--format=$LINT_FORMAT} .",
+    "prepack": "cp ../../README.md ../../LICENSE .",
+    "preview": "bun run build && node dist/cli.js --help",
+    "screenshots": "bun run build && bun run scripts/screenshots.ts",
+    "test": "vitest run",
+    "test:ci": "vitest run --coverage --coverage.reporter=lcov --coverage.reporter=text-summary",
+    "test:coverage": "vitest run --coverage --reporter=default --reporter=blob",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eslint-community/regexpp": "catalog:",
+    "commander": "catalog:"
+  },
+  "devDependencies": {
+    "@playwright/test": "catalog:",
+    "@regex-to-mermaid/core": "workspace:*",
+    "@regex-to-mermaid/playwright-config": "workspace:*",
+    "@regex-to-mermaid/tsconfig": "workspace:*",
+    "@regex-to-mermaid/vite-config": "workspace:*",
+    "@types/bun": "catalog:",
+    "bunup": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "extends": ["//"],
+  "tags": ["app"],
+  "tasks": {
+    "e2e": {
+      "dependsOn": ["^build"],
+      "outputs": ["playwright-report/**", "test-results/**"]
+    },
+    "screenshots": {
+      "dependsOn": ["^build"],
+      "cache": false
+    },
+    "lighthouse": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "outputs": [".lighthouseci/**"]
+    }
+  }
+}

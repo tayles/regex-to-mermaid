@@ -1,0 +1,172 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "ui": "tui",
+  "envMode": "strict",
+  "globalEnv": ["CI", "LINT_FORMAT"],
+  "globalDependencies": [
+    ".oxlintrc.json",
+    ".oxfmtrc.json",
+    "tooling/tsconfig/*.json",
+    "bunfig.toml"
+  ],
+  "tasks": {
+    "generate": {
+      "inputs": ["logo.svg", "assets.config.ts"],
+      "outputs": ["generated/**"]
+    },
+    "build": {
+      "dependsOn": ["^build", "^generate"],
+      "env": ["SITE", "BASE_PATH", "ANALYZE", "VITE_POSTHOG_KEY", "VITE_POSTHOG_HOST"],
+      "outputs": ["dist/**", "!dist/**/*.map"]
+    },
+    "analyze": {
+      "dependsOn": ["^build", "^generate"],
+      "cache": false,
+      "persistent": true,
+      "env": ["ANALYZE", "SITE", "BASE_PATH"]
+    },
+    "dev": {
+      "dependsOn": ["^generate"],
+      "cache": false,
+      "persistent": true,
+      "interactive": false,
+      "env": ["SITE", "BASE_PATH", "VITE_POSTHOG_KEY", "VITE_POSTHOG_HOST"]
+    },
+    "preview": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "persistent": true,
+      "env": ["SITE", "BASE_PATH"]
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck", "^generate"]
+    },
+    "lint:check": {
+      "dependsOn": ["^typecheck"],
+      "env": ["LINT_FORMAT"]
+    },
+    "lint": {
+      "dependsOn": ["^typecheck"],
+      "cache": false
+    },
+    "fmt:check": {},
+    "fmt": {
+      "cache": false
+    },
+    "check": {
+      "dependsOn": ["fmt:check", "lint:check", "typecheck"]
+    },
+    "fix": {
+      "dependsOn": ["fmt", "lint"],
+      "cache": false
+    },
+    "test": {
+      "dependsOn": ["^generate"]
+    },
+    "test:ci": {
+      "dependsOn": ["^generate"],
+      "outputs": ["coverage/**"]
+    },
+    "test:coverage": {
+      "dependsOn": ["^generate"],
+      "outputs": ["coverage/**", ".vitest/**"]
+    },
+    "e2e": {
+      "dependsOn": ["build"],
+      "env": ["PLAYWRIGHT_*"],
+      "outputs": ["playwright-report/**", "test-results/**"]
+    },
+    "e2e:ui": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "persistent": true
+    },
+    "screenshots": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "env": ["SCREENSHOTS_*", "PLAYWRIGHT_*"]
+    },
+    "clean": {
+      "cache": false
+    },
+    "lighthouse": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "outputs": [".lighthouseci/**"]
+    },
+    "//#fmt:root": {
+      "cache": false
+    },
+    "//#fmt:check:root": {
+      "inputs": [
+        "*.json",
+        "*.md",
+        "*.ts",
+        "*.toml",
+        ".oxlintrc.json",
+        ".oxfmtrc.json",
+        ".syncpackrc.json",
+        "lefthook.yml",
+        ".github/**",
+        ".vscode/**",
+        ".claude/**",
+        "docs/**"
+      ]
+    },
+    "//#lint:root": {
+      "cache": false
+    },
+    "//#lint:check:root": {
+      "inputs": ["commitlint.config.ts", "vitest.config.ts", "tsconfig.json", ".oxlintrc.json"],
+      "env": ["LINT_FORMAT"]
+    },
+    "//#typecheck:root": {
+      "inputs": ["commitlint.config.ts", "vitest.config.ts", "tsconfig.json"]
+    },
+    "//#check:root": {
+      "dependsOn": ["//#fmt:check:root", "//#lint:check:root", "//#typecheck:root"]
+    },
+    "//#fix:root": {
+      "dependsOn": ["//#fmt:root", "//#lint:root"],
+      "cache": false
+    },
+    "docs:generate": {
+      "cache": false
+    }
+  },
+  "boundaries": {
+    "tags": {
+      "tooling": {
+        "dependencies": {
+          "allow": ["tooling"]
+        }
+      },
+      "lib": {
+        "dependencies": {
+          "allow": ["tooling", "lib"]
+        }
+      },
+      "ui": {
+        "dependencies": {
+          "allow": ["tooling"]
+        }
+      },
+      "feature": {
+        "dependencies": {
+          "allow": ["tooling", "lib", "ui"]
+        }
+      },
+      "assets": {
+        "dependencies": {
+          "allow": ["tooling"]
+        }
+      },
+      "app": {
+        "dependencies": {
+          "deny": ["app"]
+        }
+      }
+    }
+  },
+  "globalPassThroughEnv": ["TURBO_TELEMETRY_DISABLED", "DO_NOT_TRACK"]
+}
